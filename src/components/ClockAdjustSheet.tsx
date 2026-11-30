@@ -71,6 +71,7 @@ export function ClockAdjustSheet({ visible, gameMs, running, rangeLabel, onAdjus
               onChangeText={(t) => setMin(t.replace(/\D/g, '').slice(0, 2))}
               placeholder="mm"
               placeholderTextColor={paint.boneMuted}
+              maxLength={2}
               keyboardType="number-pad"
               selectionColor={paint.stop}
               style={styles.input}
@@ -82,6 +83,7 @@ export function ClockAdjustSheet({ visible, gameMs, running, rangeLabel, onAdjus
               onChangeText={(t) => setSec(t.replace(/\D/g, '').slice(0, 2))}
               placeholder="ss"
               placeholderTextColor={paint.boneMuted}
+              maxLength={2}
               keyboardType="number-pad"
               selectionColor={paint.stop}
               style={styles.input}

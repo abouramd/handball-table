@@ -94,6 +94,9 @@ function SetupForm({ defaults }: { defaults: SetupDefaults }) {
                   setCustomMin(v);
                   if (v) update({ halfLengthMs: clampMin(Number(v)) * MINUTE });
                 }}
+                // Show the length that is actually used (an emptied field or 0 / 75 → 1–60).
+                onBlur={() => setCustomMin(String(halfMin))}
+                maxLength={2}
                 keyboardType="number-pad"
                 selectionColor={paint.stop}
                 style={styles.customInput}
@@ -218,6 +221,10 @@ function TeamEditor({
           placeholder={fallback}
           placeholderTextColor={fg === '#FFFFFF' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.5)'}
           maxLength={18}
+          // Capitals come from the keyboard, not textTransform: on Android an
+          // uppercase transform on a TextInput repeats the word while typing.
+          autoCapitalize="characters"
+          autoCorrect={false}
           selectionColor={fg}
           returnKeyType="done"
           style={[styles.nameInput, { color: fg, borderBottomColor: fg }]}
@@ -242,7 +249,6 @@ const styles = StyleSheet.create({
     minHeight: TOUCH,
     borderBottomWidth: 2,
     paddingVertical: 4,
-    textTransform: 'uppercase',
   },
   swatches: { paddingHorizontal: 20, paddingVertical: 14 },
   band: { paddingHorizontal: 20, paddingVertical: 18, gap: 10, borderBottomWidth: 1, borderBottomColor: paint.line },
